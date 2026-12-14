@@ -3,7 +3,7 @@ package com.example.hitbox.mixin;
 import com.example.hitbox.HitboxMod;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.player.PlayerEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -15,7 +15,7 @@ public class EntityMixin {
     private void hitbox$margin(CallbackInfoReturnable<Float> cir) {
         Entity self = (Entity) (Object) this;
         if (HitboxMod.enabled
-                && self instanceof LivingEntity
+                && self instanceof PlayerEntity
                 && self.getWorld().isClient()
                 && self != MinecraftClient.getInstance().player) {
             cir.setReturnValue(HitboxMod.margin);
